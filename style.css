@@ -130,3 +130,48 @@
     background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.13); color: inherit;
 }
 .rsh-settings .rsh-mini:hover { filter: brightness(1.35); }
+
+/* 1.2.0: the model the suite writes with */
+.rsh-settings #rsh-conn-mode { flex: 1; min-width: 0; }
+.rsh-settings .rsh-note.warn { color: #e8a27c; opacity: .95; }
+.rsh-settings .rsh-tip { opacity: .75; }
+/* 1.3.0: embeddings */
+.rsh-settings .rsh-subhead { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(127,127,127,.25); font-size: .85rem; display: flex; align-items: center; gap: 6px; }
+.rsh-settings #rsh-emb-test { flex: none; white-space: nowrap; }
+/* 1.4.0: pictures */
+.rsh-settings .rsh-minihead { margin: 8px 0 2px; font-size: .78rem; font-weight: 600; opacity: .85; }
+.rsh-settings .rsh-imglist { display: grid; gap: 4px; margin-top: 4px; }
+.rsh-settings .rsh-imgrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: .8rem; padding: 4px 0; border-bottom: 1px dashed rgba(127,127,127,.2); }
+.rsh-settings .rsh-imgrow .rsh-cname { flex: 1 1 160px; min-width: 0; }
+.rsh-settings .rsh-imgrow .rsh-cname small { opacity: .7; }
+.rsh-settings .rsh-tick { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+.rsh-settings .rsh-tick.off { opacity: .55; }
+.rsh-settings #rsh-img-test { flex: none; white-space: nowrap; }
+
+/* 1.5.0: Find a running model; the switches */
+.rsh-settings #rsh-conn-findline { align-items: center; flex-wrap: wrap; gap: 8px; }
+.rsh-settings #rsh-conn-findmsg { margin: 0; flex: 1 1 160px; }
+.rsh-settings #rsh-conn-findmsg.ok { color: #8fcf7a; opacity: 1; }
+.rsh-settings #rsh-conn-findmsg.warn { color: #e8a27c; opacity: 1; }
+.rsh-settings .rsh-found { display: grid; gap: 4px; margin: 4px 0; }
+.rsh-settings .rsh-found:empty { display: none !important; }
+.rsh-settings .rsh-fd { display: flex; justify-content: space-between; gap: 10px; padding: 5px 9px; border-radius: 6px; border: 1px solid rgba(127,127,127,.35); background: rgba(0,0,0,.18); color: inherit; font: inherit; font-size: .8rem; text-align: left; cursor: pointer; }
+.rsh-settings .rsh-fd span { opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rsh-settings .rsh-fd.on { border-color: #6fae5a; }
+.rsh-settings .rsh-fd:focus-visible { outline: 2px solid #6fae5a; outline-offset: 1px; }
+.rsh-settings #rsh-conn-modbtn { flex: none; white-space: nowrap; }
+.rsh-settings #rsh-conn-find { white-space: nowrap; }
+.rsh-settings .rsh-switches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 14px; margin: 4px 0 10px; }
+.rsh-settings .rsh-swrow { display: flex; align-items: center; gap: 8px; padding: 4px 2px; cursor: pointer; font-size: .82rem; border-bottom: 1px dashed rgba(127,127,127,.22); user-select: none; position: relative; }
+.rsh-settings .rsh-swname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rsh-settings .rsh-swrow input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.rsh-settings .rsh-swt { position: relative; width: 30px; height: 17px; border-radius: 999px; background: rgba(127,127,127,.55); transition: background .15s ease; flex: none; }
+.rsh-settings .rsh-swt::after { content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #f0f0e8; transition: transform .15s cubic-bezier(.2,.7,.3,1); }
+.rsh-settings .rsh-swrow input:checked + .rsh-swt { background: #3f7a2c; }
+.rsh-settings .rsh-swrow input:checked + .rsh-swt::after { transform: translateX(13px); }
+.rsh-settings .rsh-swrow input:focus-visible + .rsh-swt { outline: 2px solid #6fae5a; outline-offset: 2px; }
+.rsh-settings .rsh-swl { font-size: .72rem; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .rsh-settings .rsh-swt, .rsh-settings .rsh-swt::after { transition: none; } }
+/* (1.5.3) one language for the whole suite */
+.rsh-settings .rsh-suitelang { margin: 10px 0 4px; flex-wrap: wrap; }
+.rsh-settings .rsh-suitelang label { font-weight: 600; min-width: 0; }

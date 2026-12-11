@@ -602,13 +602,18 @@ async function viaFetch(orig, url, init) {
    awaited by the tavern before the reply is shown, so waiting for the reply to finish waited for itself — the
    reply never reached the chat and the generation spun forever. */
 let localLane = Promise.resolve();
-const SUITE_JS = /\/(?:third-party\/)?((?:RPG|Tavern)-[\w-]+|Dual-Model-Thoughts|Character-Lens)\/[\w./-]+\.js/;
+const SUITE_JS = /\/(?:third-party\/)?((?:RPG|Tavern)(?:[- ]|%20)[^/\\:?#()'"\r\n]{1,80}|Dual(?:[- ]|%20)Model(?:[- ]|%20)Thoughts|Character(?:[- ]|%20)Lens)\/[\w./-]+\.js/;
+function normSuiteId(raw) {
+    let s = String(raw || '');
+    try { s = decodeURIComponent(s); } catch (e) { }
+    return s.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
 function suiteCaller() {
     for (const line of String(new Error().stack || '').split('\n')) {
         // the Hub's own wrapper is not the caller; the Hub's own requests (its tests, its model list) still are the Hub's
         if (/suite-core\.js|suiteCaller|rsuiteFetch/.test(line)) continue;
         const m = line.match(SUITE_JS);
-        if (m) return m[1];
+        if (m) return normSuiteId(m[1]);
     }
     return null;
 }

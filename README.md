@@ -1,6 +1,7 @@
 # Tavern RPG Suite — Hub
 
-<img width="1671" height="941" alt="3253c8ce-5854-4ed0-8e9b-ea4e86a1acdd" src="https://github.com/user-attachments/assets/5aff94d5-b33c-4712-9ede-c095cf818e19" />
+<img width="2688" height="1512" alt="Gemini_Generated_Image_34e125d6c863db0c" src="https://github.com/user-attachments/assets/ec0eee90-7afa-495c-bbab-0fe5faf15eb8" />
+
 
 ---
 
